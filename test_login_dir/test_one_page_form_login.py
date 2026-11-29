@@ -2,154 +2,120 @@ import pytest
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 
+from conftest import *
 
-def test_tc_01(base_url, driver_login):
-    driver = driver_login
-    driver.get(base_url)
-    login_field = driver.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
-    password_field = driver.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
+
+def test_tc_01(start_get):
+    login_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
+    password_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
     assert login_field.text == 'Login'
     assert password_field.text == 'Password'
 
 
-def test_tc_02(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+def test_tc_02(start_get):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(LOGIN_TRUE)
+    password_field.send_keys(PASSWORD_TRUE)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    welcome_message = driver_login.find_element(By.ID, 'welcome-message').text
+    welcome_message = start_get.find_element(By.ID, 'welcome-message').text
     assert welcome_message == 'Welcome, user1!'
 
 
-def test_tc_03(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1_fail')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+@pytest.mark.parametrize(
+    'login, password, err_message',
+    [
+        ('user1_fail', 'password1', 'Wrong login or password'),
+        ('user1', 'password1_fail', 'Wrong login or password'),
+        ('user1_fail', 'password1_fail', 'Wrong login or password')
+    ]
+)
+def test_tc_03_04_05(start_get, login, password, err_message):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(login)
+    password_field.send_keys(password)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Wrong login or password'
+    error_message = start_get.find_element(By.ID, ERROR_MESSAGE).text
+    assert error_message == err_message
 
-def test_tc_04(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('password1_fail')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
-    login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Wrong login or password'
 
-def test_tc_05(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1_fail')
-    password_field.send_keys('password1_fail')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+@pytest.mark.parametrize(
+    'login, password, err_message',
+    [
+        ('', '', 'Login and password are required (minimum 3 and 6 characters)'),
+        ('', 'password1', 'Login is required (minimum 3 characters)'),
+        ('user1', '', 'Password is required (minimum 6 characters)'),
+    ]
+)
+def test_tc_06_07_08(start_get, login, password, err_message):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(login)
+    password_field.send_keys(password)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Wrong login or password'
+    error_message = start_get.find_element(By.ID, ERROR_MESSAGE).text
+    assert error_message == err_message
 
-def test_tc_06(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('')
-    password_field.send_keys('')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
-    login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Login and password are required (minimum 3 and 6 characters)'
 
-def test_tc_07(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
-    login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Login is required (minimum 3 characters)'
 
-def test_tc_08(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+@pytest.mark.parametrize(
+    'login, password, err_message',
+    [
+        ('user 1', 'password1', 'Wrong login or password'),
+        ('user1', 'pas swo rd1', 'Wrong login or password'),
+        ('user1', '', 'Password is required (minimum 6 characters)'),
+    ]
+)
+def test_tc_09_10(start_get, login, password, err_message):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(login)
+    password_field.send_keys(password)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Password is required (minimum 6 characters)'
+    error_message = start_get.find_element(By.ID, ERROR_MESSAGE).text
+    assert error_message == err_message
 
-def test_tc_09(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user 1')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
-    login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Wrong login or password'
 
-def test_tc_10(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('pas swo rd1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+def test_tc_11(start_get):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(LOGIN_TRUE)
+    password_field.send_keys(PASSWORD_TRUE)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    error_message = driver_login.find_element(By.ID, 'error-message').text
-    assert error_message == 'Wrong login or password'
-
-def test_tc_11(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
-    login_button.click()
-    logout_button = driver_login.find_element(By.ID, 'logout-button')
+    logout_button = start_get.find_element(By.ID, LOGOUT_BUTTON)
     assert logout_button.is_displayed()
     logout_button.click()
-    login_field = driver_login.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
-    password_field = driver_login.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
+    login_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
+    password_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
     assert login_field.text == 'Login'
     assert password_field.text == 'Password'
 
 
-def test_tc_12(base_url, driver_login):
-    driver_login.get(base_url)
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+def test_tc_12(start_get):
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(LOGIN_TRUE)
+    password_field.send_keys(PASSWORD_TRUE)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    logout_button = driver_login.find_element(By.ID, 'logout-button')
+    logout_button = start_get.find_element(By.ID, LOGOUT_BUTTON)
     assert logout_button.is_displayed()
     logout_button.click()
-    login_field = driver_login.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
-    password_field = driver_login.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
+    login_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[1]/label')
+    password_field = start_get.find_element(By.XPATH, '//*[@id="login-form"]/div[2]/label')
     assert login_field.text == 'Login'
     assert password_field.text == 'Password'
-    login_field = driver_login.find_element(By.ID, 'login-input')
-    password_field = driver_login.find_element(By.ID, 'password-input')
-    login_field.send_keys('user1')
-    password_field.send_keys('password1')
-    login_button = driver_login.find_element(By.ID, 'submit-button')
+    login_field = start_get.find_element(By.ID, LOGIN_INPUT)
+    password_field = start_get.find_element(By.ID, PASSWORD_INPUT)
+    login_field.send_keys(LOGIN_TRUE)
+    password_field.send_keys(PASSWORD_TRUE)
+    login_button = start_get.find_element(By.ID, SUBMIT_BUTTON)
     login_button.click()
-    welcome_message = driver_login.find_element(By.ID, 'welcome-message').text
+    welcome_message = start_get.find_element(By.ID, 'welcome-message').text
     assert welcome_message == 'Welcome, user1!'
-
