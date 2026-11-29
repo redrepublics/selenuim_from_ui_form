@@ -1,5 +1,6 @@
 import pytest
 from selenium import webdriver
+from faker import Faker
 
 
 # LOGIN_TRUE = 'user1'
@@ -26,3 +27,13 @@ def start_get():
     yield driver
 
     driver.quit()
+
+@pytest.fixture
+def fake_data():
+    fake = Faker('ru_RU')
+    return (
+        fake.name(),
+        fake.email(),
+        fake.address(),
+        fake.address()
+    )
