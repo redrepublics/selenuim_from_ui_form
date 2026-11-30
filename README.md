@@ -1,6 +1,8 @@
 # Selenium UI Tests
 
-Автоматизация UI-тестирования веб-форм с использованием Python, Selenium и Pytest.
+Проект автоматизации UI-тестирования веб-форм с использованием **Python, Selenium WebDriver и Pytest**.
+
+Цель проекта — проверка пользовательских сценариев, корректности заполнения форм, валидации полей и отображения результатов.
 
 ## Technologies
 
@@ -11,12 +13,34 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pycharm/pycharm-original.svg" width="45" height="45" alt="PyCharm"/>
 </p>
 
+Дополнительные библиотеки:
+- **Faker** — генерация тестовых данных.
+
 ## Project
 
-В проекте реализованы UI-тесты для проверки:
+В проекте реализованы UI-тесты для проверки веб-форм:
 
-- Login Form — авторизация с корректными и некорректными данными.
-- Text Box — заполнение формы и проверка отображаемых результатов.
+### Login Form
+- Проверка авторизации с корректными и некорректными данными.
+- Проверка поведения формы при вводе различных значений.
+
+### Text Box
+- Заполнение полей формы тестовыми данными.
+- Проверка отображения введённых значений после отправки формы.
+- Проверка корректности отображения имени, email и адресов.
+- Проверка обработки длинных текстовых значений.
+- Проверка валидации email.
+
+## Test Automation
+
+В проекте используются следующие возможности Pytest и Selenium:
+
+- **Fixtures** — подготовка браузера и тестовых данных.
+- **conftest.py** — хранение общих фикстур для тестов.
+- **Faker** — генерация случайных тестовых данных.
+- **Selenium WebDriver** — взаимодействие с элементами веб-страниц.
+- **Assertions** — проверка ожидаемого результата.
+- **XPath и ID** — поиск элементов на странице.
 
 ## Installation
 
@@ -38,16 +62,16 @@ cd selenuim_from_ui_form
 python -m venv .venv
 ```
 
-Активировать окружение (Windows):
+Активировать окружение (Windows PowerShell):
 
-```bash
-.venv\Scripts\activate
+```powershell
+.\.venv\Scripts\Activate.ps1
 ```
 
 Установить зависимости:
 
 ```bash
-pip install selenium pytest Faker
+pip install -r requirements.txt
 ```
 
 ## Run tests
@@ -58,10 +82,22 @@ pip install selenium pytest Faker
 pytest
 ```
 
-Запустить тесты конкретного файла:
+Запустить тесты Text Box:
 
 ```bash
 pytest test_text_box/test_one_page_text_box.py
+```
+
+Запустить отдельный тест:
+
+```bash
+pytest test_text_box/test_one_page_text_box.py::test_box_tc_00_02_03_05
+```
+
+Запустить тесты с подробным выводом:
+
+```bash
+pytest -v
 ```
 
 ## Author
