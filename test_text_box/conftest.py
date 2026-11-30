@@ -32,3 +32,13 @@ def text_box_elements(start_get):
         'address_field': start_get.find_element(By.ID, 'permanentAddress'),
         'button_field': start_get.find_element(By.ID, 'submit')
     }
+
+@pytest.fixture
+def test_data():
+    return {
+        'NAME': '//*[@id="name"]',
+        'EMAIL': '//*[@id="email"]',
+        'CUR_ADDRESS': '/html/body/main/section/div/p[3]',
+        'PERM_ADDRESS': '/html/body/main/section/div/p[4]',
+        'TEXT_BOX_H1': '/html/body/main/section/h1'
+    }
