@@ -1,7 +1,7 @@
 import pytest
 from selenium import webdriver
 from faker import Faker
-
+from selenium.webdriver.common.by import By
 
 @pytest.fixture
 def start_get():
@@ -22,3 +22,13 @@ def fake_data():
         fake.address(),
         fake.address()
     )
+
+@pytest.fixture
+def text_box_elements(start_get):
+    return {
+        'name_field': start_get.find_element(By.ID, 'userName'),
+        'email_field': start_get.find_element(By.ID, 'userEmail'),
+        'curren_field': start_get.find_element(By.ID, 'currentAddress'),
+        'address_field': start_get.find_element(By.ID, 'permanentAddress'),
+        'button_field': start_get.find_element(By.ID, 'submit')
+    }
