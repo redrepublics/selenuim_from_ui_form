@@ -13,15 +13,15 @@ def start_get():
 
     driver.quit()
 
-@pytest.fixture
-def fake_data():
-    fake = Faker('ru_RU')
-    return (
-        fake.name(),
-        fake.email(),
-        fake.address(),
-        fake.address()
-    )
+# @pytest.fixture
+# def fake_data():
+#     fake = Faker('ru_RU')
+#     return (
+#         fake.name(),
+#         fake.email(),
+#         fake.address(),
+#         fake.address()
+#     )
 
 @pytest.fixture
 def text_box_elements(start_get):
