@@ -1,6 +1,9 @@
 import pytest
 from selenium.webdriver.common.by import By
 from faker import Faker
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
 
 fake = Faker('ru_RU')
 
@@ -11,7 +14,6 @@ fake = Faker('ru_RU')
         )
     ]
 )
-#TODO добавить явных ожиданий по проекту
 def test_box_tc_00_02_03_05(test_data,text_box_elements, start_get, name, email, cur_address, perm_address ):
     text_box_elements['name_field'].send_keys(name)
     text_box_elements['email_field'].send_keys(email)
@@ -52,7 +54,11 @@ def test_box_tc_04_01(test_data, text_box_elements, start_get, name, email, cur_
     text_box_elements['curren_field'].send_keys(cur_address)
     text_box_elements['address_field'].send_keys(perm_address)
     text_box_elements['button_field'].click()
-    find_name = start_get.find_element(By.XPATH, test_data['NAME']).text
+    #пример с явным ожиданием
+    find_name = WebDriverWait(start_get, 10).until(
+        EC.visibility_of_element_located((By.XPATH, test_data['NAME']))
+    ).text
+
     find_email = start_get.find_element(By.XPATH, test_data['EMAIL']).text
     find_cur_address = start_get.find_element(By.XPATH, test_data['CUR_ADDRESS']).text
     find_perm_address = start_get.find_element(By.XPATH, test_data['PERM_ADDRESS']).text
