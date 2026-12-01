@@ -11,6 +11,7 @@ fake = Faker('ru_RU')
         )
     ]
 )
+#TODO добавить явных ожиданий по проекту
 def test_box_tc_00_02_03_05(test_data,text_box_elements, start_get, name, email, cur_address, perm_address ):
     text_box_elements['name_field'].send_keys(name)
     text_box_elements['email_field'].send_keys(email)
