@@ -55,6 +55,7 @@ def test_box_tc_04_01(test_data, text_box_elements, start_get, name, email, cur_
     text_box_elements['address_field'].send_keys(perm_address)
     text_box_elements['button_field'].click()
     #пример с явным ожиданием
+    #todo вынести в метод-фикстуру для ожидания по странице
     find_name = WebDriverWait(start_get, 10).until(
         EC.visibility_of_element_located((By.XPATH, test_data['NAME']))
     ).text
