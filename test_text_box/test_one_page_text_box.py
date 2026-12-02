@@ -56,12 +56,15 @@ def test_box_tc_04_01(test_data, text_box_elements, start_get, name, email, cur_
     text_box_elements['button_field'].click()
     #пример с явным ожиданием
     #todo вынести в метод-фикстуру для ожидания по странице
-    mi_find_name = WebDriverWait(start_get, 10)
-    find_name = mi_find_name.until(
+    white_time_driver = WebDriverWait(start_get, 10)
+    find_name = white_time_driver.until(
         EC.visibility_of_element_located((By.XPATH, test_data['NAME']))
     ).text
 
-    find_email = start_get.find_element(By.XPATH, test_data['EMAIL']).text
+    find_email = white_time_driver.until(
+        EC.visibility_of_element_located((By.XPATH, test_data['EMAIL']))
+    ).text
+
     find_cur_address = start_get.find_element(By.XPATH, test_data['CUR_ADDRESS']).text
     find_perm_address = start_get.find_element(By.XPATH, test_data['PERM_ADDRESS']).text
     result_name = f'Name:@@@@{name}'
