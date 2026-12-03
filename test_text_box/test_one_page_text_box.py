@@ -19,7 +19,7 @@ fake = Faker('ru_RU')
     ],
     ids=['Заполнение формы кириллицей']
 )
-@allure.feature('Открытие формы')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Заполнение всех полей. Кириллица. Различные адреса')
 @allure.title('Открытие формы')
 def test_box_tc_00_02_03_05(test_data,text_box_elements, start_get, name, email, cur_address, perm_address ):
@@ -45,7 +45,7 @@ def test_box_tc_00_02_03_05(test_data,text_box_elements, start_get, name, email,
         assert find_cur_address == result_cur_address
         assert find_perm_address == result_perm_address
 
-@allure.feature('Открытие формы - простая проверка')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Открытие нужно страницы с поиском элемента в заголовке')
 @allure.title('Простая проверка элементов на странице при открытии')
 def test_box_tc_01(start_get, test_data):
@@ -65,7 +65,7 @@ def test_box_tc_01(start_get, test_data):
         )
     ]
 )
-@allure.feature('Ввод специальных символов')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Заполнение всех полей. Кириллица. Различные адреса')
 @allure.title('Ввод специальных символов')
 def test_box_tc_04_01(test_data, text_box_elements, start_get, name, email, cur_address, perm_address ):
@@ -112,7 +112,7 @@ def test_box_tc_04_01(test_data, text_box_elements, start_get, name, email, cur_
         )
     ]
 )
-@allure.feature('Ввод специальных символов для e-mail')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Заполнение всех полей. Кириллица. Различные адреса')
 @allure.title('Пытаемся сломать e-mail')
 def test_box_tc_04_02(text_box_elements, start_get, name, email, cur_address, perm_address ):
@@ -135,7 +135,7 @@ def test_box_tc_04_02(text_box_elements, start_get, name, email, cur_address, pe
         ('Ольга Петровна Иванова', 'email@email.ru', '@@@@###СПБ', '@@@@###СПБ')
     ]
 )
-@allure.feature('Пытаемся сломать все остальное')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Специальные символы')
 @allure.title('Пытаемся сломать все остальное')
 def test_box_tc_04_02(test_data, text_box_elements, start_get, name, email, cur_address, perm_address):
@@ -161,7 +161,7 @@ def test_box_tc_04_02(test_data, text_box_elements, start_get, name, email, cur_
         assert find_cur_address == result_cur_address
         assert find_perm_address == result_perm_address
 
-@allure.feature('Пустая форма')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Проверяем формы на пусто')
 @allure.title('Пустая форма')
 def test_box_tc_6(text_box_elements, test_data, start_get):
@@ -197,7 +197,7 @@ def test_box_tc_6(text_box_elements, test_data, start_get):
         ('Ольга Петровна Иванова', 'email@email.ru', 'СПб', ''),
     ]
 )
-@allure.feature('Не полностью заполненная форма')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Заполняем не все поля, четыре итерации')
 @allure.title('Последовательно пропускаем все, кроме емейла при заполнении')
 def test_box_tc_7(text_box_elements, test_data, start_get,name, email, cur_address, perm_address):
@@ -231,7 +231,7 @@ def test_box_tc_7(text_box_elements, test_data, start_get,name, email, cur_addre
     ]
 )
 
-@allure.feature('Проверяем корректные длинные адреса')
+@allure.feature('Тестирование UI text_box ')
 @allure.story('Заполнение perm_addr x10')
 @allure.title('Адрес увеличен x10')
 def test_box_tc_8(text_box_elements, test_data, start_get, name, email, cur_address, perm_address, number):
