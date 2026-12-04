@@ -9,7 +9,7 @@ from selenium.webdriver.support import expected_conditions as EC
 # allure serve allure-results
 # Если хочешь запускать тесты из PyCharm, добавь в Run → Edit Configurations → Additional Arguments:
 # --alluredir=allure-results --clean-alluredir
-#TODO добавить алюр к логину. Перенести все в классы.
+
 fake = Faker('ru_RU')
 
 @pytest.mark.parametrize(
