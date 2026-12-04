@@ -1,6 +1,5 @@
+import pytest
 from selenium.webdriver.common.by import By
-
-from conftest import *
 
 
 def test_tc_01(start_get,test_data):
