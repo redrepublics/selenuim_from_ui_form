@@ -1,7 +1,13 @@
-from base_page import BasePage
+# запуск теста с отчетом
+# pytest test_text_box/test_one_page_text_box.py::test_box_tc_00_02_03_05 --alluredir=allure-results --clean-alluredir
+# allure serve allure-results
+# Если хочешь запускать тесты из PyCharm, добавь в Run → Edit Configurations → Additional Arguments:
+# --alluredir=allure-results --clean-alluredir
+
+import pytest
+import allure
 from login_page_locators import LoginPageLocators
 from  login_page_data import LoginPageData
-import allure
 
 class TestLogin:
     @allure.feature('Тестирование UI Login page')
@@ -31,16 +37,44 @@ class TestLogin:
             assert welcome_massage.text == LoginPageData.WELCOME_USER_TRUE
 
 
+    @pytest.mark.parametrize(
+        'login, password, err_message',
+        [
+            ('user1_fail', 'password1', 'Wrong login or password'),
+            ('user1', 'password1_fail', 'Wrong login or password'),
+            ('user1_fail', 'password1_fail', 'Wrong login or password')
+        ]
+    )
+    def test_login_with_invalid_credentials(self,start_get,base_url,login_page,login,password,err_message):
+        with allure.step('Воводим некорректные данные'):
+            login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
+            password_field = login_page.find_element(LoginPageLocators.PASSWORD_INPUT)
+            login_field.send_keys(login)
+            password_field.send_keys(password)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+        with allure.step('Получаем сообщение об ошибке'):
+            error_message = login_page.find_element(LoginPageLocators.ERROR_MESSAGE).text
+        with allure.step('Свереяем сообщение с эталоннным'):
+            assert error_message == err_message
 
-
-# def test_tc_02(start_get, test_data):
-#     login_field = start_get.find_element(By.ID, test_data['LOGIN_INPUT'])
-#     password_field = start_get.find_element(By.ID, test_data['PASSWORD_INPUT'])
-#     login_field.send_keys(test_data['LOGIN_TRUE'])
-#     password_field.send_keys(test_data['PASSWORD_TRUE'])
-#     login_button = start_get.find_element(By.ID, test_data['SUBMIT_BUTTON'])
-#     login_button.click()
-#     welcome_message = start_get.find_element(By.ID, test_data['WELCOME_MESSAGE']).text
-#     assert welcome_message == test_data['WELCOME_USER_TRUE']
-
-
+    @pytest.mark.parametrize(
+        'login, password, err_message',
+        [
+            ('', '', 'Login and password are required (minimum 3 and 6 characters)'),
+            ('', 'password1', 'Login is required (minimum 3 characters)'),
+            ('user1', '', 'Password is required (minimum 6 characters)'),
+        ]
+    )
+    def test_login_with_empty_fields(self,start_get,base_url,login_page, login, password, err_message):
+        with allure.step('Воводим некорректные данные'):
+            login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
+            password_field = login_page.find_element(LoginPageLocators.PASSWORD_INPUT)
+            login_field.send_keys(login)
+            password_field.send_keys(password)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+        with allure.step('Получаем сообщение об ошибке'):
+            error_message = login_page.find_element(LoginPageLocators.ERROR_MESSAGE).text
+        with allure.step('Свереяем сообщение с эталоннным'):
+            assert error_message == err_message
