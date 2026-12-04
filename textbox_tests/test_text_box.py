@@ -51,3 +51,25 @@ class TestTextBox:
             assert find_email == result_email
             assert find_cur_address == result_cur_address
             assert find_perm_address == result_perm_address
+
+    @allure.feature('Тестирование UI text_box ')
+    @allure.story('Открытие нужно страницы с поиском элемента в заголовке')
+    @allure.title('Простая проверка элементов на странице при открытии')
+    def test_text_box_page_is_opened(self, login_page,start_get,base_url):
+        with allure.step('Открытие нужно страницы с поиском элемента в заголовке'):
+            text_box_h1 = login_page.find_element(TextBoxPageLocators.TEXT_BOX_H1).text
+            text_box_title = start_get.title
+            result_text_box = 'Text Box'
+        with allure.step('Сравниваем результат title и h1'):
+            assert text_box_h1 == result_text_box
+            assert text_box_title == result_text_box
+
+
+
+
+
+
+
+
+
+
