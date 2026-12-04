@@ -45,6 +45,9 @@ class TestLogin:
             ('user1_fail', 'password1_fail', 'Wrong login or password')
         ]
     )
+    @allure.feature('Тестирование UI Login page')
+    @allure.story('Авторизация')
+    @allure.title('Некорректные учетные данные')
     def test_login_with_invalid_credentials(self,start_get,base_url,login_page,login,password,err_message):
         with allure.step('Воводим некорректные данные'):
             login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
@@ -66,6 +69,9 @@ class TestLogin:
             ('user1', '', 'Password is required (minimum 6 characters)'),
         ]
     )
+    @allure.feature('Тестирование UI Login page')
+    @allure.story('Авторизация')
+    @allure.title('Пустые поля в авторизации при вводе')
     def test_login_with_empty_fields(self,start_get,base_url,login_page, login, password, err_message):
         with allure.step('Воводим некорректные данные'):
             login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
@@ -78,3 +84,71 @@ class TestLogin:
             error_message = login_page.find_element(LoginPageLocators.ERROR_MESSAGE).text
         with allure.step('Свереяем сообщение с эталоннным'):
             assert error_message == err_message
+
+    @pytest.mark.parametrize(
+        'login, password, err_message',
+        [
+            ('user 1', 'password1', 'Wrong login or password'),
+            ('user1', 'pas swo rd1', 'Wrong login or password'),
+            ('user1', '', 'Password is required (minimum 6 characters)'),
+        ]
+    )
+    @allure.feature('Тестирование UI Login page')
+    @allure.story('Авторизация')
+    @allure.title('Некоректные данные и пробелы')
+    def test_login_with_invalid_input_format(self,start_get,base_url,login_page, login, password, err_message):
+        with allure.step('Воводим некорректные данные'):
+            login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
+            password_field = login_page.find_element(LoginPageLocators.PASSWORD_INPUT)
+            login_field.send_keys(login)
+            password_field.send_keys(password)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+        with allure.step('Получаем сообщение об ошибке'):
+            error_message = login_page.find_element(LoginPageLocators.ERROR_MESSAGE).text
+        with allure.step('Свереяем сообщение с эталоннным'):
+            assert error_message == err_message
+
+    @pytest.mark.parametrize(
+        'login, password, err_message',
+        [
+            ('user 1', 'password1', 'Wrong login or password'),
+            ('user1', 'pas swo rd1', 'Wrong login or password'),
+            ('user1', '', 'Password is required (minimum 6 characters)'),
+        ]
+    )
+    @allure.feature('Пример просто упавшего теста')
+    @allure.story('Пример просто упавшего теста')
+    @allure.title('Пример просто упавшего теста')
+    def test_bad_fail(self, start_get, base_url, login_page, login, password, err_message):
+        with allure.step('Воводим некорректные данные'):
+            login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
+            password_field = login_page.find_element(LoginPageLocators.PASSWORD_INPUT)
+            login_field.send_keys(login)
+            password_field.send_keys(password)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+        with allure.step('Получаем сообщение об ошибке'):
+            error_message = login_page.find_element(LoginPageLocators.ERROR_MESSAGE).text
+        with allure.step('Свереяем сообщение с эталоннным'):
+            assert error_message == 'mock'
+
+    def test_login_logout_and_login_again(self,start_get,base_url,login_page):
+        with allure.step('Авторизуемся правильно'):
+            login_field = login_page.find_element(LoginPageLocators.LOGIN_INPUT)
+            password_field = login_page.find_element(LoginPageLocators.PASSWORD_INPUT)
+            login_field.send_keys(LoginPageData.LOGIN_TRUE)
+            password_field.send_keys(LoginPageData.PASSWORD_TRUE)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+        with allure.step('Находим кнопку разлогина и выходим'):
+            logout_button = login_page.find_element(LoginPageLocators.LOGOUT_BUTTON)
+            logout_button.click()
+        with allure.step('Авторизуемся повторно'):
+            login_field.send_keys(LoginPageData.LOGIN_TRUE)
+            password_field.send_keys(LoginPageData.PASSWORD_TRUE)
+            login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
+            login_button.click()
+            welcome_massage = login_page.find_element(LoginPageLocators.WELCOME_MESSAGE)
+        with allure.step('Сверяем фактический результат пременных с теми что есть'):
+            assert welcome_massage.text == LoginPageData.WELCOME_USER_TRUE
