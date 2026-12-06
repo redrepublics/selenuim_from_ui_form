@@ -1,5 +1,7 @@
 import pytest
 from selenium import webdriver
+from selenium.webdriver.support.wait import WebDriverWait
+
 from base_page import BasePage
 from faker import Faker
 
@@ -20,3 +22,6 @@ def start_get(base_url):
 def login_page(start_get, base_url):
     return BasePage(start_get, base_url)
 
+@pytest.fixture
+def wait_time_driver(start_get):
+    return WebDriverWait(start_get, 10)

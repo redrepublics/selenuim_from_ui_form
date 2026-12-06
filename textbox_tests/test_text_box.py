@@ -7,7 +7,6 @@ import pytest
 import allure
 
 from faker import Faker
-from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from page_locators import TextBoxPageLocators
 
@@ -75,8 +74,7 @@ class TestTextBox:
     @allure.feature('Тестирование UI text_box ')
     @allure.story('Заполнение всех полей. Кириллица. Различные адреса')
     @allure.title('Ввод специальных символов')
-    def test_text_box_form_with_special_characters(self, login_page,start_get,base_url,name,email,cur_address,perm_address):
-        withe_time_driver = WebDriverWait(start_get, 10)
+    def test_text_box_form_with_special_characters(self, wait_time_driver, login_page,start_get,base_url,name,email,cur_address,perm_address):
         with allure.step('Находим куда вводит, и вводим переменные'):
             name_filed = login_page.find_element(TextBoxPageLocators.NAME_INPUT)
             name_filed.send_keys(f'@@@@{name}')
@@ -89,10 +87,10 @@ class TestTextBox:
             button_filed = login_page.find_element(TextBoxPageLocators.SUBMIT_BUTTON)
             button_filed.click()
         with allure.step('Ожидаем появление нужных элементов на странице'):
-            find_name = withe_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.NAME_OUTPUT)).text
-            find_email = withe_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.EMAIL_OUTPUT)).text
-            find_cur_address = withe_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.CURRENT_ADDRESS_OUTPUT)).text
-            find_perm_address = withe_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.PERMANENT_ADDRESS_OUTPUT)).text
+            find_name = wait_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.NAME_OUTPUT)).text
+            find_email = wait_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.EMAIL_OUTPUT)).text
+            find_cur_address = wait_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.CURRENT_ADDRESS_OUTPUT)).text
+            find_perm_address = wait_time_driver.until(EC.presence_of_element_located(TextBoxPageLocators.PERMANENT_ADDRESS_OUTPUT)).text
         with allure.step('Собираем результирующие переменные'):
             result_name = f'Name:@@@@{name}'
             result_email = f'Email:{email}'
