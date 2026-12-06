@@ -1,5 +1,5 @@
 # запуск теста с отчетом
-# pytest test_text_box/test_one_page_text_box.py::test_box_tc_00_02_03_05 --alluredir=allure-results --clean-alluredir
+# pytest old_test_text_box/test_one_page_text_box.py::test_box_tc_00_02_03_05 --alluredir=allure-results --clean-alluredir
 # allure serve allure-results
 # Если хочешь запускать тесты из PyCharm, добавь в Run → Edit Configurations → Additional Arguments:
 # --alluredir=allure-results --clean-alluredir

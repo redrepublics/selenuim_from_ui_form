@@ -207,12 +207,6 @@ Run a specific authentication test:
 pytest authentication_tests/test_authentication_tests.py
 ```
 
-Run Text Box tests:
-
-```bash
-pytest test_text_box/
-```
-
 Run tests with detailed console output:
 
 ```bash
