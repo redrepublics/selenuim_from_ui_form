@@ -1,250 +1,329 @@
-# Selenium UI Test Automation
+# 🧪 UI Test Automation Project
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![Selenium](https://img.shields.io/badge/Selenium-WebDriver-green?logo=selenium)
-![Pytest](https://img.shields.io/badge/Pytest-Testing-blue?logo=pytest)
-![Allure](https://img.shields.io/badge/Allure-Reports-orange?logo=allure)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white" alt="Selenium">
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest">
+  <img src="https://img.shields.io/badge/Allure-8A2BE2?style=for-the-badge" alt="Allure">
+  <img src="https://img.shields.io/badge/Faker-FF9800?style=for-the-badge" alt="Faker">
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git">
+  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+</p>
 
-A Python-based UI test automation project built with **Selenium WebDriver**, **Pytest**, and **Allure Report**.
+<p align="center">
+  <b>Автоматизация UI-тестирования веб-форм на Python</b>
+</p>
 
-The project focuses on automated testing of web forms, with particular attention to authentication scenarios, input validation, and user interaction workflows.
+---
 
-## Project Overview
+## 📌 О проекте
 
-The tests are designed for the [QA Guru One Page Form](https://qa-guru.github.io/one-page-form/), which provides login and text box forms for practicing UI automation.
+**UI Test Automation Project** — учебный проект по автоматизации тестирования пользовательского интерфейса веб-приложения.
 
-The main focus of the project is the authentication test suite located in the [`authentication_tests`](./authentication_tests) directory.
+В проекте реализованы автоматизированные тесты для двух веб-форм:
 
-### Authentication Tests
+- 🔐 **Authentication Tests** — проверка функциональности авторизации.
+- 📝 **Text Box Tests** — проверка заполнения и отправки текстовой формы.
 
-The authentication suite covers the following scenarios:
+Основная задача проекта — проверить корректность работы пользовательских сценариев, обработку различных типов входных данных и отображение результатов взаимодействия с веб-страницей.
 
-| Test scenario | Description |
+При разработке используются Python, Selenium WebDriver, Pytest и архитектурный подход Page Object Model.
+
+## 🛠 Технологический стек
+
+| Технология | Назначение |
 |---|---|
-| Successful login | Verify authentication with valid credentials |
-| Invalid credentials | Check login behavior with incorrect usernames and passwords |
-| Empty fields | Validate required login and password fields |
-| Invalid input | Check input values containing whitespace |
-| Login and logout | Verify that a user can log in, log out, and log in again |
-
-Parameterized tests are used to validate multiple input combinations without duplicating test code.
-
-### Text Box Tests
-
-The project also includes tests for the Text Box form:
-
-- Filling in name and email fields.
-- Entering current and permanent addresses.
-- Submitting the form.
-- Verifying the displayed output.
-- Using dynamically generated test data with Faker.
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Selenium WebDriver | Browser automation |
-| Pytest | Test framework and test execution |
-| Allure Report | Test reporting |
-| allure-pytest | Pytest integration with Allure |
-| Faker | Dynamic test data generation |
-| Git / GitHub | Version control |
-
-## Automation Approach
-
-### Page Object Model
-
-The project uses the Page Object approach to separate page-related logic from test scenarios.
-
-This helps make tests more readable, maintainable, and reusable.
-
-Key elements of the approach:
-
-- **BasePage** — common browser interaction methods.
-- **Locators** — centralized element locators.
-- **Test data** — reusable test values and expected results.
-- **Fixtures** — shared browser setup and page initialization.
-
-### Pytest
-
-The project uses Pytest features to organize and execute tests:
-
-- Fixtures for WebDriver initialization and cleanup.
-- Shared configuration through `conftest.py`.
-- `@pytest.mark.parametrize` for data-driven testing.
-- Reusable test data and locators.
-- Assertions for verifying expected application behavior.
-
-### Selenium WebDriver
-
-Selenium is used to:
-
-- Launch and control the browser.
-- Locate UI elements using ID and XPath.
-- Enter text and interact with buttons.
-- Retrieve and verify displayed content.
-- Synchronize tests using explicit waits and Expected Conditions.
-
-### Faker
-
-Faker generates dynamic test data for Text Box scenarios, including:
-
-- Names.
-- Email addresses.
-- Current addresses.
-- Permanent addresses.
-
-## Allure Reporting
-
-Allure Report is integrated into the project to provide structured and readable test execution results.
-
-Implemented reporting features include:
-
-- `@allure.feature` — grouping tests by functionality.
-- `@allure.story` — describing individual test scenarios.
-- `@allure.title` — readable test names.
-- `@allure.step` — organizing test execution into steps.
-- Descriptive parametrized test IDs.
-- Test execution statuses and detailed results.
-
-### Running Allure Reports
-
-Run tests and generate Allure result files:
-
-```bash
-pytest --alluredir=allure-results --clean-alluredir
-```
-
-Open a temporary report:
-
-```bash
-allure serve allure-results
-```
-
-Alternatively, generate a persistent HTML report:
-
-```bash
-allure generate allure-results --clean -o allure-report
-```
-
-Open the generated report:
-
-```bash
-allure open allure-report
-```
-
-> Allure Commandline requires Java and must be installed separately from the Python `allure-pytest` package.
-
-Generated directories `allure-results/` and `allure-report/` are excluded from version control.
-
-## Installation
-
-### Prerequisites
-
-Make sure the following tools are installed:
-
-- Python 3.x
-- Google Chrome
-- Java (required for Allure)
-- Allure Commandline
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/redrepublics/selenuim_from_ui_form.git
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd selenuim_from_ui_form
-```
-
-### 3. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-### 4. Activate the virtual environment
-
-**Windows PowerShell:**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-### 5. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 6. Verify Allure installation
-
-```bash
-allure --version
-```
-
-## Running Tests
-
-Run the entire test suite:
-
-```bash
-pytest
-```
-
-Run authentication tests:
-
-```bash
-pytest authentication_tests/
-```
-
-Run a specific authentication test:
-
-```bash
-pytest authentication_tests/test_authentication_tests.py
-```
-
-Run tests with detailed console output:
-
-```bash
-pytest -v
-```
-
-Run tests and collect Allure results:
-
-```bash
-pytest --alluredir=allure-results --clean-alluredir
-```
-
-## Project Structure
+| Python | Основной язык программирования |
+| Selenium WebDriver | Автоматизация действий в браузере |
+| Pytest | Организация и запуск тестов |
+| Allure | Формирование и просмотр тестовых отчётов |
+| Faker | Генерация тестовых данных |
+| Page Object Model | Организация структуры автотестов |
+| Git | Контроль версий |
+| GitHub | Хранение исходного кода |
+
+## 📂 Структура проекта
 
 ```text
 selenuim_from_ui_form/
 │
 ├── authentication_tests/
+│   ├── conftest.py
+│   ├── base_page.py
+│   ├── login_page_data.py
+│   ├── login_page_locators.py
 │   └── test_authentication_tests.py
 │
-├── test_text_box/
-│   └── test_one_page_text_box.py
+├── textbox_tests/
+│   ├── conftest.py
+│   ├── base_page.py
+│   ├── ...
 │
-├── old_test_login_dir/
-│
-├── .gitignore
-├── README.md
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
-The authentication test suite is the primary focus of the project. Additional page-related modules and shared test configuration support reusable browser interactions and test setup.
+*В каждом каталоге находятся компоненты и тесты соответствующего набора. Многоточие обозначает остальные файлы каталога.*
 
-## Author
+## 🔐 Authentication Tests
 
-**Vladislav Zherebyov**
+**Тестируемая страница:**  
+[Login Form — открыть страницу авторизации](https://qa-guru.github.io/one-page-form/login.html)
 
-[GitHub Profile](https://github.com/redrepublics)
+Набор автотестов предназначен для проверки формы авторизации.
+
+### Проверяемые сценарии
+
+| № | Тестовый сценарий | Описание |
+|---|---|---|
+| 01 | Открытие страницы | Проверка отображения формы авторизации |
+| 02 | Успешная авторизация | Вход с корректными логином и паролем |
+| 03 | Некорректный логин | Проверка входа с неправильным логином |
+| 04 | Некорректный пароль | Проверка входа с неправильным паролем |
+| 05 | Неверные учётные данные | Проверка входа с двумя неправильными значениями |
+| 06 | Пустые поля | Проверка валидации незаполненной формы |
+| 07 | Пустой логин | Проверка отправки формы без логина |
+| 08 | Пустой пароль | Проверка отправки формы без пароля |
+| 09 | Пробелы в логине | Проверка обработки пробелов |
+| 10 | Пробелы в пароле | Проверка обработки пробелов |
+| 11 | Выход из аккаунта | Проверка работы кнопки Logout |
+| 12 | Повторная авторизация | Проверка возможности повторного входа |
+
+### Основные элементы страницы
+
+- Поле Login.
+- Поле Password.
+- Кнопка Submit.
+- Сообщение об ошибке.
+- Приветственное сообщение после успешного входа.
+- Кнопка Logout.
+
+### Тестовые данные
+
+Для хранения тестовых данных используется отдельный класс `LoginPageData`.
+
+В нём находятся:
+- Корректный логин.
+- Корректный пароль.
+- Ожидаемое приветственное сообщение.
+- Текстовые значения элементов интерфейса.
+
+Локаторы элементов вынесены в `LoginPageLocators`, что позволяет централизованно управлять поиском элементов страницы.
+
+## 📝 Text Box Tests
+
+**Тестируемая страница:**  
+[Text Box Form — открыть текстовую форму](https://qa-guru.github.io/one-page-form/text-box.html)
+
+Набор автотестов предназначен для проверки корректности заполнения и отправки текстовой формы.
+
+### Проверяемые сценарии
+
+| Тестовый сценарий | Описание |
+|---|---|
+| Открытие страницы | Проверка доступности формы |
+| Заполнение формы | Проверка ввода данных во все поля |
+| Отправка формы | Проверка отправки заполненных данных |
+| Проверка результатов | Сравнение введённых и отображённых значений |
+| Кириллица | Проверка обработки русскоязычных данных |
+| Специальные символы | Проверка обработки специальных символов |
+| Пустые значения | Проверка отправки незаполненных полей |
+| Длинные значения | Проверка обработки длинного текста |
+| Faker | Генерация случайных тестовых данных |
+
+### Используемые тестовые данные
+
+Для формирования тестовых значений применяется библиотека **Faker**.
+
+Она позволяет генерировать различные данные для проверки формы, в том числе имена, электронные адреса и текстовые значения.
+
+Это помогает проверять поведение приложения на разных входных данных, а не только на заранее заданных строках.
+
+## 🏗 Архитектура проекта — Page Object Model
+
+В проекте используется паттерн **Page Object Model (POM)**.
+
+Его основная идея — разделить логику взаимодействия с веб-страницей и сами тестовые сценарии.
+
+### Основные компоненты
+
+| Компонент | Назначение |
+|---|---|
+| `BasePage` | Базовый класс с общими методами Selenium |
+| `LoginPageLocators` | Локаторы элементов страницы авторизации |
+| `LoginPageData` | Тестовые данные и ожидаемые значения |
+| `conftest.py` | Фикстуры Pytest для подготовки окружения |
+| `test_*.py` | Тестовые сценарии |
+
+### Схема взаимодействия компонентов
+
+```mermaid
+flowchart TD
+    A["Pytest"] --> B["conftest.py"]
+    B --> C["WebDriver / Chrome"]
+    B --> D["BasePage"]
+    D --> E["Locators"]
+    D --> F["Web Elements"]
+    A --> G["Test Cases"]
+    G --> H["Test Data"]
+    G --> D
+    G --> I["Assertions"]
+    I --> J["Allure Report"]
+```
+
+### Преимущества POM
+
+- Повторное использование методов.
+- Централизованное хранение локаторов.
+- Разделение тестовых данных и логики.
+- Удобство поддержки и расширения проекта.
+- Повышение читаемости тестового кода.
+
+## 🧰 Pytest Fixtures
+
+Для подготовки браузера и тестового окружения используются фикстуры Pytest.
+
+Основные фикстуры:
+
+- `base_url` — возвращает адрес тестируемой страницы.
+- `start_get` — запускает Chrome, открывает страницу и закрывает браузер после завершения теста.
+- `login_page` — создаёт объект Page Object для взаимодействия со страницей.
+
+Фикстуры позволяют избежать повторения кода настройки браузера в каждом тесте.
+
+## 📊 Allure Reports
+
+Для формирования наглядных отчётов о выполнении тестов используется **Allure**.
+
+Отчёт позволяет анализировать результаты тестирования и просматривать информацию о каждом тестовом сценарии.
+
+### Возможности отчётов
+
+- Общее количество тестов.
+- Успешные и упавшие тесты.
+- Продолжительность выполнения.
+- Результаты отдельных проверок.
+- Шаги тестирования, оформленные через `allure.step`.
+
+### Запуск тестов с Allure
+
+```bash
+pytest --alluredir=allure-results --clean-alluredir
+```
+
+### Просмотр отчёта
+
+```bash
+allure serve allure-results
+```
+
+*Для просмотра отчёта необходимо, чтобы Allure Commandline был установлен и доступен в PATH.*
+
+## 🚀 Установка и запуск проекта
+
+### 1. Клонирование репозитория
+
+```bash
+git clone https://github.com/redrepublics/selenuim_from_ui_form.git
+```
+
+### 2. Переход в директорию проекта
+
+```bash
+cd selenuim_from_ui_form
+```
+
+### 3. Создание виртуального окружения
+
+```bash
+python -m venv .venv
+```
+
+### 4. Активация виртуального окружения
+
+Для Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Установка зависимостей
+
+```bash
+pip install -r requirements.txt
+```
+
+### 6. Запуск всех тестов
+
+```bash
+pytest
+```
+
+### 7. Запуск Authentication Tests
+
+```bash
+pytest authentication_tests/
+```
+
+### 8. Запуск Text Box Tests
+
+```bash
+pytest textbox_tests/
+```
+
+### 9. Запуск тестов с формированием Allure Results
+
+```bash
+pytest --alluredir=allure-results --clean-alluredir
+```
+
+### 10. Открытие Allure Report
+
+```bash
+allure serve allure-results
+```
+
+## 💡 Полученные навыки
+
+В ходе работы над проектом применяются следующие навыки:
+
+- Написание UI-автотестов на Python.
+- Работа с Selenium WebDriver.
+- Использование Pytest.
+- Создание и применение фикстур.
+- Параметризация тестовых сценариев.
+- Работа с локаторами `By.ID` и `By.XPATH`.
+- Использование явных ожиданий Selenium.
+- Применение Page Object Model.
+- Генерация тестовых данных с помощью Faker.
+- Проверка позитивных и негативных сценариев.
+- Формирование отчётов с помощью Allure.
+- Организация проекта и работа с Git/GitHub.
+
+## 🔗 Ссылки на проект
+
+| Раздел | Ссылка |
+|---|---|
+| GitHub Repository | [Открыть репозиторий](https://github.com/redrepublics/selenuim_from_ui_form) |
+| Authentication Tests | [Открыть каталог](https://github.com/redrepublics/selenuim_from_ui_form/tree/main/authentication_tests) |
+| Text Box Tests | [Открыть каталог](https://github.com/redrepublics/selenuim_from_ui_form/tree/main/textbox_tests) |
+| Login Form | [Открыть страницу](https://qa-guru.github.io/one-page-form/login.html) |
+| Text Box Form | [Открыть страницу](https://qa-guru.github.io/one-page-form/text-box.html) |
+
+## 📚 Документация
+
+- [Python Documentation](https://docs.python.org/3/)
+- [Selenium Documentation](https://www.selenium.dev/documentation/)
+- [Pytest Documentation](https://docs.pytest.org/)
+- [Allure Documentation](https://allurereport.org/docs/)
+- [Faker Documentation](https://faker.readthedocs.io/)
 
 ---
 
-*Continuous Learning · Test Automation · Quality Assurance*
+<p align="center">
+  <b>UI Test Automation Project</b>
+  <br>
+  Python · Selenium · Pytest · Allure
+  <br><br>
+  <i>Практика автоматизации тестирования веб-приложений</i>
+</p>
