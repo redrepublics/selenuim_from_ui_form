@@ -150,7 +150,7 @@ class TestLogin:
         with allure.step('Находим кнопку разлогина и выходим'):
             logout_button = login_page.find_element(LoginPageLocators.LOGOUT_BUTTON)
             logout_button.click()
-        with allure.step('Проверяем ниличие элементов на странице'):
+        with allure.step('Проверяем наличии элементов на странице'):
             assert login_page.find_element(LoginPageLocators.LOGIN_INPUT).is_displayed()
             assert login_page.find_element(LoginPageLocators.PASSWORD_INPUT).is_displayed()
         with allure.step('Авторизуемся повторно'):
@@ -161,5 +161,5 @@ class TestLogin:
             login_button = login_page.find_element(LoginPageLocators.SUBMIT_BUTTON)
             login_button.click()
             welcome_massage = login_page.find_element(LoginPageLocators.WELCOME_MESSAGE)
-        with allure.step('Сверяем фактический результат пременных с теми что есть'):
+        with allure.step('Сверяем фактический результат применных с теми что есть'):
             assert welcome_massage.text == LoginPageData.WELCOME_USER_TRUE
